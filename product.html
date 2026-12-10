@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSH | Product Details</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .product-detail-box { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: #fff; padding: 30px; border: 1.5px solid #111; border-radius: 18px; }
+    .img-stage { position: relative; text-align: center; }
+    .img-stage img { width: 100%; max-height: 450px; object-fit: cover; border-radius: 14px; transition: transform 0.5s ease, opacity 0.3s ease; }
+    .flip-btn { position: absolute; bottom: 15px; right: 15px; background: #111; color: #65ff00; border: none; padding: 8px 16px; border-radius: 50px; font-weight: 700; cursor: pointer; }
+    .color-tags { display: flex; gap: 12px; margin: 15px 0; }
+    .color-tag { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #111; cursor: pointer; transition: 0.3s; }
+    .color-tag.active { transform: scale(1.2); box-shadow: 0 0 0 3px #65ff00; }
+    .size-btn { padding: 8px 16px; border: 1.5px solid #111; background: #fff; border-radius: 8px; cursor: pointer; font-weight: 700; margin-right: 8px; }
+    .size-btn.active { background: #111; color: #65ff00; }
+    @media (max-width: 768px) { .product-detail-box { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-link">
+      <svg viewBox="0 0 100 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,3 95,29 95,86 50,112 5,86 5,29" stroke="#0d0d0d" stroke-width="6" fill="#65ff00"/>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="28" font-weight="900" fill="#0d0d0d">MSH</text>
+      </svg>
+      <span>MSH</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="shop.html" data-i18n="nav_shop">Shop</a></li>
+        <li><a href="lookbook.html" data-i18n="nav_lookbook">Lookbook</a></li>
+        <li><a href="about.html" data-i18n="nav_about">About MSH</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        <li><a href="login.html" data-i18n="nav_account">Account</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button id="lang-toggle" onclick="toggleLanguage()" style="background:transparent; border:1.5px solid #111; padding:5px 12px; border-radius:50px; font-weight:700; cursor:pointer;">عربي</button>
+      <a href="cart.html" class="cart-badge"><span data-i18n="cart_label">Cart</span> (<span class="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="product-detail-box" id="product-detail"></div>
+  </main>
+
+  <footer><p data-i18n="footer_text">© 2026 MSH Clothing Brand. All rights reserved.</p></footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const prodId = Number(localStorage.getItem("selected_product_id")) || 1;
+    const item = products.find(p => p.id === prodId) || products[0];
+    let selectedColor = Object.keys(item.colors)[0];
+    let selectedSize = "L";
+    let showingBack = false;
+
+    const container = document.getElementById("product-detail");
+    const colorMap = { black: "#111", white: "#fff", green: "#2e5a36", grey: "#888", olive: "#556b2f", beige: "#d8c3a5" };
+
+    container.innerHTML = `
+      <div class="img-stage">
+        <img id="main-prod-img" src="${item.colors[selectedColor]}" alt="${item.name}">
+        <button class="flip-btn" onclick="flipView()">↻ Flip Front / Back</button>
+      </div>
+      <div>
+        <span class="item-price" style="font-size:1.1rem;">${item.price} EGP</span>
+        <h1 style="margin:12px 0;">${item.name}</h1>
+        <p style="color:#555; line-height:1.6;">${item.desc}</p>
+
+        <h4 style="margin-top:20px;">Select Color Tag:</h4>
+        <div class="color-tags" id="color-tags">
+          ${Object.keys(item.colors).map((c, idx) => `
+            <div class="color-tag ${idx === 0 ? 'active' : ''}" style="background:${colorMap[c] || c}" onclick="changeColor('${c}', this)" title="${c}"></div>
+          `).join("")}
+        </div>
+
+        <h4 style="margin-top:20px;">Select Size:</h4>
+        <div style="margin:12px 0 25px;">
+          ${["S", "M", "L", "XL"].map(s => `
+            <button class="size-btn ${s === 'L' ? 'active' : ''}" onclick="selectSize('${s}', this)">${s}</button>
+          `).join("")}
+        </div>
+
+        <button class="btn-primary" style="width:100%; font-size:1.1rem;" onclick="addToCart(${item.id}, selectedColor, selectedSize)">+ Add to MSH Cart</button>
+      </div>
+    `;
+
+    function changeColor(color, el) {
+      selectedColor = color;
+      showingBack = false;
+      document.querySelectorAll(".color-tag").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      const img = document.getElementById("main-prod-img");
+      img.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        img.src = item.colors[color];
+        img.style.transform = "scale(1)";
+      }, 150);
+    }
+
+    function flipView() {
+      const img = document.getElementById("main-prod-img");
+      showingBack = !showingBack;
+      img.style.transform = "rotateY(90deg)";
+      setTimeout(() => {
+        img.src = showingBack ? item.backImg : item.colors[selectedColor];
+        img.style.transform = "rotateY(0deg)";
+      }, 200);
+    }
+
+    function selectSize(size, el) {
+      selectedSize = size;
+      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+    }
+  </script>
+</body>
+</html>

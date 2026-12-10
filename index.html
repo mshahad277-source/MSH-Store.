@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSH — Contemporary Apparel</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-link">
+      <img src="images/logo.png" alt="MSH Logo" onerror="this.style.display='none'">
+      <span>MSH</span>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+        <li><a href="shop.html" data-i18n="nav_shop">Shop</a></li>
+        <li><a href="lookbook.html" data-i18n="nav_lookbook">Lookbook</a></li>
+        <li><a href="about.html" data-i18n="nav_about">About MSH</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        <li><a href="login.html" data-i18n="nav_account">Account</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">عربي</button>
+      <a href="cart.html" class="cart-badge"><span data-i18n="cart_label">Cart</span> (<span class="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="rack-section">
+    <div class="rack-header">
+      <span class="rack-eyebrow">ARCHIVE COLLECTION // 2026</span>
+      <h1 data-i18n="hero_title">CURATED ESSENTIALS</h1>
+      <p data-i18n="hero_sub">Select a garment from the rail to inspect fabric, fit, and colorways.</p>
+    </div>
+
+    <div class="rack-rail"></div>
+
+    <div class="clothing-rack">
+      <div class="rack-item" onclick="viewProduct(1)">
+        <div class="img-wrapper">
+          <img src="image/item one bla.jpg" alt="Boxy Tee">
+        </div>
+        <div class="item-meta">
+          <div>
+            <h3>Heavyweight Boxy Tee</h3>
+            <p class="item-sub">100% Combed Cotton</p>
+          </div>
+          <span class="item-price">650 EGP</span>
+        </div>
+        <button class="quick-btn" data-i18n="quick_add" onclick="event.stopPropagation(); addToCart(1)">Add to Bag</button>
+      </div>
+
+      <div class="rack-item" onclick="viewProduct(2)">
+        <div class="img-wrapper">
+          <img src="image/2 bla.jpg" alt="Structured Hoodie">
+        </div>
+        <div class="item-meta">
+          <div>
+            <h3>Structured Fleece Hoodie</h3>
+            <p class="item-sub">480 GSM Heavy Terry</p>
+          </div>
+          <span class="item-price">1,150 EGP</span>
+        </div>
+        <button class="quick-btn" data-i18n="quick_add" onclick="event.stopPropagation(); addToCart(2)">Add to Bag</button>
+      </div>
+
+      <div class="rack-item" onclick="viewProduct(3)">
+        <div class="img-wrapper">
+          <img src="image/3 bla.jpg" alt="Cargo Trousers">
+        </div>
+        <div class="item-meta">
+          <div>
+            <h3>Tailored Utility Cargo</h3>
+            <p class="item-sub">Japanese Twill Weave</p>
+          </div>
+          <span class="item-price">980 EGP</span>
+        </div>
+        <button class="quick-btn" data-i18n="quick_add" onclick="event.stopPropagation(); addToCart(3)">Add to Bag</button>
+      </div>
+
+      <div class="rack-item" onclick="viewProduct(4)">
+        <div class="img-wrapper">
+          <img src="image/4 bla.jpg" alt="Bomber Jacket">
+        </div>
+        <div class="item-meta">
+          <div>
+            <h3>Monogram Bomber Jacket</h3>
+            <p class="item-sub">Water-Repellent Shell</p>
+          </div>
+          <span class="item-price">1,650 EGP</span>
+        </div>
+        <button class="quick-btn" data-i18n="quick_add" onclick="event.stopPropagation(); addToCart(4)">Add to Bag</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 45px;">
+      <a href="shop.html" class="btn-primary" data-i18n="browse_all">View Full Catalogue</a>
+    </div>
+  </main>
+
+  <div class="editorial-ticker" dir="ltr">
+    <div class="ticker-track">
+      MSH STUDIO — SEASON 04 ARCHIVE &nbsp;&nbsp;/&nbsp;&nbsp; COMPLIMENTARY SHIPPING ON ORDERS OVER 1,500 EGP &nbsp;&nbsp;/&nbsp;&nbsp; DESIGNED IN CAIRO &nbsp;&nbsp;/&nbsp;&nbsp; MSH STUDIO — SEASON 04 ARCHIVE &nbsp;&nbsp;/&nbsp;&nbsp; COMPLIMENTARY SHIPPING ON ORDERS OVER 1,500 EGP &nbsp;&nbsp;/&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n="footer_text">© 2026 MSH STUDIO. ALL RIGHTS RESERVED.</span>
+    <span>CAIRO — DUBAI — MILAN</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

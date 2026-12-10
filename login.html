@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSH | Account</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .auth-card { max-width: 430px; margin: 0 auto; background: #fff; border: 1.5px solid #111; border-radius: 16px; padding: 30px; }
+    .auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .auth-tabs button { flex: 1; padding: 10px; border: 1.5px solid #111; background: #fff; font-weight: 700; border-radius: 8px; cursor: pointer; }
+    .auth-tabs button.active { background: #65ff00; }
+    .auth-card input { width: 100%; padding: 12px; margin-bottom: 14px; border: 1.5px solid #111; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-link">
+      <svg viewBox="0 0 100 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,3 95,29 95,86 50,112 5,86 5,29" stroke="#0d0d0d" stroke-width="6" fill="#65ff00"/>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="28" font-weight="900" fill="#0d0d0d">MSH</text>
+      </svg>
+      <span>MSH</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="shop.html" data-i18n="nav_shop">Shop</a></li>
+        <li><a href="lookbook.html" data-i18n="nav_lookbook">Lookbook</a></li>
+        <li><a href="about.html" data-i18n="nav_about">About MSH</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        <li><a href="login.html" class="active" data-i18n="nav_account">Account</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button id="lang-toggle" onclick="toggleLanguage()" style="background:transparent; border:1.5px solid #111; padding:5px 12px; border-radius:50px; font-weight:700; cursor:pointer;">عربي</button>
+      <a href="cart.html" class="cart-badge"><span data-i18n="cart_label">Cart</span> (<span class="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button id="tab-login" class="active" onclick="switchAuth('login')">Sign In</button>
+        <button id="tab-reg" onclick="switchAuth('register')">Create Account</button>
+      </div>
+
+      <form id="login-form" onsubmit="event.preventDefault(); alert('Welcome back to MSH!'); window.location.href='index.html';">
+        <input type="email" required placeholder="Email Address" />
+        <input type="password" required placeholder="Password" />
+        <button type="submit" class="btn-primary" style="width:100%;">Sign In →</button>
+      </form>
+
+      <form id="register-form" style="display:none;" onsubmit="event.preventDefault(); alert('MSH Account Created!'); window.location.href='index.html';">
+        <input type="text" required placeholder="Full Name" />
+        <input type="email" required placeholder="Email Address" />
+        <input type="password" required placeholder="Create Password" />
+        <button type="submit" class="btn-primary" style="width:100%;">Join MSH →</button>
+      </form>
+    </div>
+  </main>
+
+  <footer><p data-i18n="footer_text">© 2026 MSH Clothing Brand. All rights reserved.</p></footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function switchAuth(mode) {
+      document.getElementById("login-form").style.display = mode === "login" ? "block" : "none";
+      document.getElementById("register-form").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-reg").classList.toggle("active", mode === "register");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSH | 2026 Lookbook</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .lookbook-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; background: #111; color: #fff; padding: 40px; border-radius: 20px; }
+    .lookbook-hero img { width: 100%; height: 420px; object-fit: cover; border-radius: 14px; border: 2px solid #65ff00; transition: 0.4s ease; }
+    .look-controls { display: flex; gap: 15px; margin-top: 25px; }
+    .look-btn { background: #65ff00; color: #111; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .look-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+    .look-card { position: relative; overflow: hidden; border-radius: 14px; border: 1.5px solid #111; }
+    .look-card img { width: 100%; height: 320px; object-fit: cover; transition: transform 0.5s ease; display: block; }
+    .look-card:hover img { transform: scale(1.08); }
+    .look-tag { position: absolute; bottom: 12px; left: 12px; background: #65ff00; color: #111; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
+    @media (max-width: 768px) { .lookbook-hero, .look-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-link">
+      <svg viewBox="0 0 100 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,3 95,29 95,86 50,112 5,86 5,29" stroke="#0d0d0d" stroke-width="6" fill="#65ff00"/>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="28" font-weight="900" fill="#0d0d0d">MSH</text>
+      </svg>
+      <span>MSH</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="shop.html" data-i18n="nav_shop">Shop</a></li>
+        <li><a href="lookbook.html" class="active" data-i18n="nav_lookbook">Lookbook</a></li>
+        <li><a href="about.html" data-i18n="nav_about">About MSH</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        <li><a href="login.html" data-i18n="nav_account">Account</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button id="lang-toggle" onclick="toggleLanguage()" style="background:transparent; border:1.5px solid #111; padding:5px 12px; border-radius:50px; font-weight:700; cursor:pointer;">عربي</button>
+      <a href="cart.html" class="cart-badge"><span data-i18n="cart_label">Cart</span> (<span class="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="lookbook-hero">
+      <img id="look-img" src="image/look 1.jpg" alt="Lookbook">
+      <div>
+        <span style="color:#65ff00; font-weight:700; letter-spacing:2px;">EDITORIAL // 01</span>
+        <h1 id="look-title" style="font-size:2.4rem; margin:12px 0;">URBAN GEOMETRY</h1>
+        <p id="look-desc" style="color:#ccc; line-height:1.7;">Sharp silhouettes, heavyweight fabrics, and bold neon accents engineered for everyday street movement.</p>
+        <div class="look-controls">
+          <button class="look-btn" onclick="prevLook()">← Prev Look</button>
+          <button class="look-btn" onclick="nextLook()">Next Look →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="look-grid">
+      <div class="look-card"><img src="image/look 2.jpg"><span class="look-tag">LOOK 01 // BOXY FIT</span></div>
+      <div class="look-card"><img src="image/look3.jpg"><span class="look-tag">LOOK 02 // BOXY FIT</span></div>
